@@ -1,0 +1,70 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: One row per order, with value, delivery, satisfaction and customer attributes.
+    columns:
+      - name: order_id
+        data_tests: [unique, not_null]
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_customers'), field: customer_unique_id}}
+      - name: order_status
+        data_tests:
+          - accepted_values: {arguments: {values: [delivered, shipped, canceled, unavailable, invoiced, processing, created, approved]}}
+      - name: review_score
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4, 5]}, config: {where: "review_score is not null"}}
+      - name: gmv
+        data_tests:
+          - not_null
+      - name: delivery_bucket
+        data_tests:
+          - accepted_values: {arguments: {values: ['1. 7+ days early', '2. On time', '3. 1-3 days late', '4. 4-7 days late', '5. 8+ days late', 'Not delivered']}}
+  - name: fct_order_items
+    description: One row per order item.
+    columns:
+      - name: order_id
+        data_tests:
+          - relationships: {arguments: {to: ref('fct_orders'), field: order_id}}
+      - name: seller_id
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_sellers'), field: seller_id}}
+  - name: dim_customers
+    columns:
+      - name: customer_unique_id
+        data_tests: [unique, not_null]
+  - name: dim_sellers
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+  - name: dim_products
+    columns:
+      - name: product_id
+        data_tests: [unique, not_null]
+  - name: dim_date
+    columns:
+      - name: date_day
+        data_tests: [unique, not_null]
+  - name: mart_monthly_kpis
+    description: Executive monthly trend for the 20 complete months (Jan 2017 - Aug 2018).
+    columns:
+      - name: month
+        data_tests: [unique, not_null]
+  - name: mart_seller_scorecard
+    description: Seller performance, tier and follow-up status.
+    columns:
+      - name: seller_id
+        data_tests: [unique, not_null]
+      - name: status
+        data_tests:
+          - accepted_values: {arguments: {values: ['Too few orders to assess', 'At risk: late deliveries and low ratings', 'Watch: late deliveries', 'Watch: low ratings', 'Performing well']}}
+  - name: mart_state_kpis
+    columns:
+      - name: state
+        data_tests: [unique, not_null]
+  - name: mart_category_kpis
+    columns:
+      - name: category
+        data_tests: [unique, not_null]

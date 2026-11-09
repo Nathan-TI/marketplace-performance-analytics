@@ -1,0 +1,9 @@
+Check Name,Severity,Records
+Orders outside the analysis period (incomplete months),info,349
+Delivered orders with no delivery date,warning,8
+Orders with no review,info,768
+Duplicate reviews removed (kept latest per order),info,551
+Orders with no items,warning,775
+Products with no category,warning,610
+Payment total differs from items + freight by more than 1 BRL,warning,312
+Orders with no location match (distance unknown),info,1267

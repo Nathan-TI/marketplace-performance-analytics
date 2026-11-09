@@ -1,0 +1,6 @@
+duckdb>=1.1
+pandas>=2.2
+dbt-core>=1.9
+dbt-duckdb>=1.9
+tableauhyperapi>=0.0.19000
+pytest>=8.0

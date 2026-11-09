@@ -1,0 +1,22 @@
+name: marketplace_analytics
+version: "1.0.0"
+config-version: 2
+profile: marketplace_analytics
+model-paths: ["models"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  analysis_start: "2017-01-01"   # first complete month
+  analysis_end: "2018-08-31"     # last complete month
+
+models:
+  marketplace_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
