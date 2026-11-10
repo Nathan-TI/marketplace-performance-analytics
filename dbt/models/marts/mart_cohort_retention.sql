@@ -3,7 +3,7 @@ with o as (select customer_unique_id, purchase_month from {{ ref('fct_orders') }
 first as (select customer_unique_id, min(purchase_month) as cohort_month from o group by 1),
 activity as (
     select distinct f.cohort_month, o.customer_unique_id,
-           date_diff('month', f.cohort_month, o.purchase_month) as months_since
+           {{ diff('month', 'f.cohort_month', 'o.purchase_month') }} as months_since
     from o join first f using (customer_unique_id)
 ),
 sizes as (select cohort_month, count(*) as cohort_size from first group by 1)

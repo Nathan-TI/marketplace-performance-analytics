@@ -1,7 +1,19 @@
 marketplace_analytics:
   target: duckdb
   outputs:
+    # Local / CI: no account needed. Reads the CSVs in ../data/raw.
     duckdb:
       type: duckdb
       path: "{{ env_var('DUCKDB_PATH', '../data/warehouse.duckdb') }}"
+      threads: 4
+    # Snowflake (free 30-day trial works). Load raw tables first: python scripts/load_snowflake.py
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'not-set') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'not-set') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'not-set') }}"
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'ACCOUNTADMIN') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'COMPUTE_WH') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'MARKETPLACE') }}"
+      schema: ANALYTICS
       threads: 4

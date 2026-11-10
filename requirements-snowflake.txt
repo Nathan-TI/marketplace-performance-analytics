@@ -1,0 +1,2 @@
+dbt-snowflake>=1.9
+snowflake-connector-python[pandas]>=3.12

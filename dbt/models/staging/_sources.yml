@@ -2,6 +2,7 @@ version: 2
 
 sources:
   - name: olist
+    schema: "{{ env_var('RAW_SCHEMA', 'raw') }}"
     description: >
       Brazilian E-Commerce Public Dataset by Olist (CC BY-NC-SA 4.0). Real, anonymised marketplace orders,
       2016-2018. Read directly from the CSVs in data/raw.

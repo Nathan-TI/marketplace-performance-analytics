@@ -2,7 +2,7 @@
 
 ![build](https://github.com/Nathan-TI/marketplace-performance-analytics/actions/workflows/ci.yml/badge.svg)
 
-An end-to-end analytics project on **1.55 million rows of real e-commerce data**: from raw public tables to a tested dbt warehouse, Tableau extracts and an interactive management dashboard.
+An end-to-end data engineering and analytics project on **1.55 million rows of real e-commerce data**: from raw public tables to a tested dbt warehouse that runs on **Snowflake** and DuckDB, Tableau extracts, and an interactive management dashboard.
 
 **[Open the live dashboard →](https://nathan-ti.github.io/marketplace-performance-analytics/)** · **[Data model documentation (dbt) →](https://nathan-ti.github.io/marketplace-performance-analytics/dbt-docs.html)** · **[Tableau build guide →](tableau/TABLEAU_BUILD_GUIDE.md)**
 
@@ -85,11 +85,14 @@ pip install -r requirements.txt
 pytest -q           # 8 checks: reconciliation, extracts, dashboard data
 ```
 
+**On Snowflake:** `scripts/load_snowflake.py` loads the raw tables, then `dbt build --target snowflake` builds and tests the same models. Database-specific SQL (date differences, date spine, labels) is handled by dispatch macros. Full steps are in [SNOWFLAKE.md](SNOWFLAKE.md).
+
 ## Project structure
 
 ```
 scripts/
   download_data.py     fetches the 9 public CSVs
+  load_snowflake.py    loads raw tables into Snowflake (write_pandas / COPY INTO)
   export_tableau.py    marts → .hyper + CSV
   build_dashboard.py   marts → interactive HTML dashboard
 dbt/models/
@@ -104,7 +107,7 @@ tests/                 pytest checks on outputs
 
 ## Skills demonstrated
 
-SQL · dbt (staging/marts, tests, macros, docs) · dimensional modelling · DuckDB · Python (pandas) · Tableau and Hyper API · KPI design for management · data-quality management · dashboard UX · GitHub Actions CI
+SQL · Snowflake · dbt (staging/marts, tests, cross-database macros, docs) · ELT pipelines · dimensional modelling · DuckDB · Python (pandas) · Tableau and Hyper API · KPI design for management · data-quality management · dashboard UX · GitHub Actions CI
 
 ## Data source and licence
 

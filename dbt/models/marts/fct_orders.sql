@@ -53,16 +53,16 @@ base as (
 
 select
     *,
-    round(date_diff('hour', purchased_at, delivered_at) / 24.0, 1)            as delivery_days,
-    round(date_diff('hour', purchased_at, estimated_delivery_at) / 24.0, 1)   as promised_days,
-    date_diff('day', cast(estimated_delivery_at as date), cast(delivered_at as date)) as days_vs_promise,
+    round({{ diff('hour', 'purchased_at', 'delivered_at') }} / 24.0, 1)            as delivery_days,
+    round({{ diff('hour', 'purchased_at', 'estimated_delivery_at') }} / 24.0, 1)   as promised_days,
+    {{ diff('day', 'cast(estimated_delivery_at as date)', 'cast(delivered_at as date)') }} as days_vs_promise,
     case when is_delivered then cast(delivered_at as date) > cast(estimated_delivery_at as date) end as is_late,
     case
         when not is_delivered then 'Not delivered'
-        when date_diff('day', cast(estimated_delivery_at as date), cast(delivered_at as date)) <= -7 then '1. 7+ days early'
-        when date_diff('day', cast(estimated_delivery_at as date), cast(delivered_at as date)) <= 0  then '2. On time'
-        when date_diff('day', cast(estimated_delivery_at as date), cast(delivered_at as date)) <= 3  then '3. 1-3 days late'
-        when date_diff('day', cast(estimated_delivery_at as date), cast(delivered_at as date)) <= 7  then '4. 4-7 days late'
+        when {{ diff('day', 'cast(estimated_delivery_at as date)', 'cast(delivered_at as date)') }} <= -7 then '1. 7+ days early'
+        when {{ diff('day', 'cast(estimated_delivery_at as date)', 'cast(delivered_at as date)') }} <= 0  then '2. On time'
+        when {{ diff('day', 'cast(estimated_delivery_at as date)', 'cast(delivered_at as date)') }} <= 3  then '3. 1-3 days late'
+        when {{ diff('day', 'cast(estimated_delivery_at as date)', 'cast(delivered_at as date)') }} <= 7  then '4. 4-7 days late'
         else '5. 8+ days late'
     end                                                                       as delivery_bucket,
     case when handed_to_carrier_at is not null then handed_to_carrier_at > shipping_limit_at end as seller_dispatch_late,
