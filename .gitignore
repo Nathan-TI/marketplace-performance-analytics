@@ -10,3 +10,8 @@ __pycache__/
 .venv/
 *.hyper.tmp
 hyperd*.log
+
+# Large generated Tableau extracts (rebuild with scripts/export_tableau.py)
+tableau/data/orders.csv
+tableau/data/order_items.csv
+tableau/*.hyper

@@ -74,6 +74,8 @@ data/raw/*.csv ──► dbt (DuckDB) ──────────────
 `tableau/` contains everything needed to build the dashboard in **Tableau Public** (free) or Tableau Desktop:
 
 - `marketplace_analytics.hyper`: Tableau's native extract format, with 9 tables, generated with the Tableau Hyper API.
+
+> **Note:** the row-level extracts (`tableau/data/orders.csv`, `tableau/data/order_items.csv`) and `tableau/marketplace_analytics.hyper` are not committed because of their size. Run `./run_all.sh` (or `python scripts/export_tableau.py`) to regenerate them locally.
 - `data/*.csv`: the same tables as CSV, with readable column names such as "Customer State".
 - `TABLEAU_BUILD_GUIDE.md`: every calculated field, worksheet, dashboard layout, colour and publishing step.
 
